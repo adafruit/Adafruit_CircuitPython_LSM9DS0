@@ -303,7 +303,7 @@ class LSM9DS0:
         """
         # Read temp sensor
         self._read_bytes(_XMTYPE, 0x80 | _LSM9DS0_REGISTER_TEMP_OUT_L_XM, 2, self._BUFFER)
-        temp = ((self._BUFFER[1] << 8) | self._BUFFER[0]) >> 4
+        temp = ((self._BUFFER[1] << 8) | self._BUFFER[0]) & 0x0FFF
         return _twos_comp(temp, 12)
 
     @property
